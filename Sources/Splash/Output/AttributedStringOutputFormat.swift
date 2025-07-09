@@ -34,8 +34,12 @@ public extension AttributedStringOutputFormat {
         }
 
         public mutating func addToken(_ token: String, ofType type: TokenType) {
-            let color = theme.tokenColors[type] ?? Color(red: 1, green: 1, blue: 1)
-            string.append(token, font: font, color: color)
+            if #available(iOS 13.0, macCatalyst 13.0, *) {
+                let color = theme.tokenColors[type] ?? Color.label
+                string.append(token, font: font, color: color)
+            } else {
+                string.append(token, font: font, color: Color(red: 1, green: 1, blue: 1))
+            }
         }
 
         public mutating func addPlainText(_ text: String) {
@@ -43,8 +47,13 @@ public extension AttributedStringOutputFormat {
         }
 
         public mutating func addWhitespace(_ whitespace: String) {
-            let color = Color(red: 1, green: 1, blue: 1)
-            string.append(whitespace, font: font, color: color)
+            if #available(iOS 13.0, macCatalyst 13.0, *) {
+                let color = Color.label
+                string.append(whitespace, font: font, color: color)
+            } else {
+                let color = Color(red: 1, green: 1, blue: 1)
+                string.append(whitespace, font: font, color: color)
+            }
         }
 
         public func build() -> NSAttributedString {
