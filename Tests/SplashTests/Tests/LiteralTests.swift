@@ -275,6 +275,62 @@ final class LiteralTests: SyntaxHighlighterTestCase {
         ])
     }
 
+    func testHexadecimalIntegerLiteral() {
+        let components = highlighter.highlight("let hex = 0xFF")
+
+        XCTAssertEqual(components, [
+            .token("let", .keyword),
+            .whitespace(" "),
+            .plainText("hex"),
+            .whitespace(" "),
+            .plainText("="),
+            .whitespace(" "),
+            .token("0xFF", .number)
+        ])
+    }
+
+    func testOctalIntegerLiteral() {
+        let components = highlighter.highlight("let octal = 0o17")
+
+        XCTAssertEqual(components, [
+            .token("let", .keyword),
+            .whitespace(" "),
+            .plainText("octal"),
+            .whitespace(" "),
+            .plainText("="),
+            .whitespace(" "),
+            .token("0o17", .number)
+        ])
+    }
+
+    func testBinaryIntegerLiteral() {
+        let components = highlighter.highlight("let binary = 0b1010")
+
+        XCTAssertEqual(components, [
+            .token("let", .keyword),
+            .whitespace(" "),
+            .plainText("binary"),
+            .whitespace(" "),
+            .plainText("="),
+            .whitespace(" "),
+            .token("0b1010", .number)
+        ])
+    }
+
+    func testHexadecimalIntegerLiteralWithSeparators() {
+        let components = highlighter.highlight("let hex = 0xFF_FF")
+
+        XCTAssertEqual(components, [
+            .token("let", .keyword),
+            .whitespace(" "),
+            .plainText("hex"),
+            .whitespace(" "),
+            .plainText("="),
+            .whitespace(" "),
+            .token("0xFF_FF", .number)
+        ])
+    }
+
     func testKeyPathLiteral() {
         let components = highlighter.highlight("let value = object[keyPath: \\.property]")
 
